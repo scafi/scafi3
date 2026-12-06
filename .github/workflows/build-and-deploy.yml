@@ -9,7 +9,6 @@ jobs:
       fail-fast: false
       matrix:
         os: [ windows-2025, macos-15, ubuntu-24.04 ]
-        llvm-version: [ 20 ]
     runs-on: ${{ matrix.os }}
     concurrency:
       group: build-${{ github.workflow }}-${{ matrix.os }}-${{ github.event.number || github.ref }}
