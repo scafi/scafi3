@@ -85,9 +85,8 @@ trait FieldBasedSharedData:
       if alignedDevices.exists(_ == id) then Some(alignedValues.getOrElse(id, defaultValue))
       else None
 
-    override def iterator: Iterator[Value] = alignedDevices
+    override def iterator: Iterator[Value] = alignedDevices.iterator
       .map(id => neighborValues.getOrElse(id, defaultValue))
-      .iterator
     override def toString: String = s"Field($defaultValue, $devices, $neighborValues)"
   end Field
 

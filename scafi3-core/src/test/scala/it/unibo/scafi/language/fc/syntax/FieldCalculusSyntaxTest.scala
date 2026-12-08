@@ -47,6 +47,13 @@ trait FieldCalculusSyntaxTest extends AggregateProgramProbe:
       forAll(env.status): (id, neighborIds) =>
         neighborIds shouldBe (env.neighborsOf(id).get.map(_.id) + id).toList
 
+    it should "keep one value per aligned neighbor device, even when different devices send the same value" in:
+      val env = mooreGrid(3, 3, contextFactory, inMemoryNetwork):
+        evolve(1)(_ => neighborValues(1).sum)
+      (0 until 3).foreach(_ => env.cycleInOrder())
+      forAll(env.status): (id, count) =>
+        count shouldBe env.neighborsOf(id).get.size + 1
+
     "Evolve operator" should "repeatedly apply a function to an initial value for every execution round" in:
       def evolveProgram(using lang: Language): Int = evolve(0)(_ + 1)
       val rounds = 10
