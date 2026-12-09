@@ -134,7 +134,7 @@ lazy val `scafi3-distributed` = crossProject(JSPlatform, JVMPlatform, NativePlat
   .settings(
     name := "scafi3-distributed",
     libraryDependencies ++= Seq(
-      "io.bullet" %%% "borer-core" % "1.16.2",
+      "io.bullet" %%% "borer-core" % "1.19.0",
       "io.bullet" %%% "borer-derivation" % "1.16.2",
     ),
   )
