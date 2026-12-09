@@ -73,7 +73,7 @@ lazy val commonSettings = Seq(
     "org.typelevel" %%% "cats-core" % "2.13.0",
     "org.scalactic" %%% "scalactic" % "3.2.19",
     "io.github.iltotore" %%% "iron" % "3.2.3",
-    "com.outr" %%% "scribe" % "3.17.0",
+    "com.outr" %%% "scribe" % "3.19.1",
     "org.scalatest" %%% "scalatest" % "3.2.19" % Test,
     "org.scalatestplus" %%% "scalacheck-1-18" % "3.2.19.0" % Test,
     "org.typelevel" %%% "cats-laws" % "2.13.0" % Test,
