@@ -71,7 +71,7 @@ Global / concurrentRestrictions += Tags.exclusive(ExclusiveTestTag)
 lazy val commonSettings = Seq(
   libraryDependencies ++= Seq(
     "org.typelevel" %%% "cats-core" % "2.13.0",
-    "org.scalactic" %%% "scalactic" % "3.2.19",
+    "org.scalactic" %%% "scalactic" % "3.2.20",
     "io.github.iltotore" %%% "iron" % "3.2.3",
     "com.outr" %%% "scribe" % "3.17.0",
     "org.scalatest" %%% "scalatest" % "3.2.19" % Test,
