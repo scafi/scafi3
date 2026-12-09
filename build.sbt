@@ -74,7 +74,7 @@ lazy val commonSettings = Seq(
     "org.scalactic" %%% "scalactic" % "3.2.19",
     "io.github.iltotore" %%% "iron" % "3.2.3",
     "com.outr" %%% "scribe" % "3.17.0",
-    "org.scalatest" %%% "scalatest" % "3.2.19" % Test,
+    "org.scalatest" %%% "scalatest" % "3.2.20" % Test,
     "org.scalatestplus" %%% "scalacheck-1-18" % "3.2.19.0" % Test,
     "org.typelevel" %%% "cats-laws" % "2.13.0" % Test,
     "org.typelevel" %%% "discipline-core" % "1.7.0" % Test,
@@ -184,7 +184,7 @@ lazy val `alchemist-incarnation-scafi3` = project
       "it.unibo.alchemist" % "alchemist-api" % alchemistVersion,
       "it.unibo.alchemist" % "alchemist-euclidean-geometry" % alchemistVersion,
       "org.scala-lang" %% "scala3-compiler" % scala3Version,
-      "org.scalatest" %%% "scalatest" % "3.2.19" % Test,
+      "org.scalatest" %%% "scalatest" % "3.2.20" % Test,
     ),
   )
   .dependsOn(`scafi3-core`.jvm)
