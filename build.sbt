@@ -1,6 +1,4 @@
 import BuildUtils.{ macosLinkingOptions, moveNativeLibrary }
-import NativeBindingsUtils.autoImport.*
-import bindgen.interface.Binding
 import org.scalajs.linker.interface.OutputPatterns
 import sbtcrossproject.CrossProject
 
@@ -139,40 +137,6 @@ lazy val `scafi3-distributed` = crossProject(JSPlatform, JVMPlatform, NativePlat
     ),
   )
 
-lazy val `scafi3-polyglot-api` = crossProject(JSPlatform, JVMPlatform, NativePlatform)
-  .crossType(CrossType.Full)
-  .in(file("scafi3-polyglot-api"))
-  .dependsOn(`scafi3-core` % "compile->compile;test->test", `scafi3-distributed` % "compile->compile;test->test")
-  .nativeEnablePlugins(BindgenPlugin, NativeBindingsUtils)
-  .nativeSettings(
-    commonNativeSettings,
-    nativeBindings += Binding(
-      header = (Compile / resourceDirectory).value / "include" / "scafi3.h",
-      packageName = "it.unibo.scafi.nativebindings",
-    )
-  )
-  .jsSettings(commonJsSettings)
-  .settings(commonSettings)
-  .settings(
-    name := "scafi3-polyglot-api",
-    publish / skip := true,
-    libraryDependencies ++= Seq(
-      "org.scala-js" %% "scalajs-stubs" % "1.1.0" % "provided",
-    ),
-  )
-
-lazy val `scafi3-integration` = project
-  .in(file("scafi3-integration"))
-  .dependsOn(`scafi3-distributed`.jvm % "compile->compile;test->test")
-  .settings(
-    commonSettings,
-    publish / skip := true,
-    Test / test := (Test / test)
-      .dependsOn(`scafi3-polyglot-api`.js / Compile / fullLinkJS, `scafi3-polyglot-api`.native / Compile / nativeLink)
-      .tag(ExclusiveTestTag)
-      .value,
-  )
-
 val alchemistVersion = "42.3.32"
 lazy val `alchemist-incarnation-scafi3` = project
   .settings(commonSettings)
@@ -206,8 +170,8 @@ lazy val example = project
 lazy val root = project
   .in(file("."))
   .enablePlugins(ScalaUnidocPlugin)
-  .aggregate(`alchemist-incarnation-scafi3`, `scafi3-integration`, example)
-  .aggregate(crossProjects(`scafi3-core`, `scafi3-distributed`, `scafi3-polyglot-api`).map(_.project)*)
+  .aggregate(`alchemist-incarnation-scafi3`, example)
+  .aggregate(crossProjects(`scafi3-core`, `scafi3-distributed`).map(_.project)*)
   .settings(
     name := projectName,
     publish / skip := true,
