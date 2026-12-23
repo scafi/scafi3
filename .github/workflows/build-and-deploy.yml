@@ -24,6 +24,11 @@ jobs:
         uses: aminya/setup-cpp@v1.11.0
         with:
           compiler: llvm-${{ matrix.llvm-version }}
+      # Git for Windows no longer ships `unzip`, which sbt/setup-sbt < 1.6.0 (used by the action below) relies on.
+      # Remove once build-check-deploy-sbt-action depends on sbt/setup-sbt >= 1.6.0.
+      - name: Install unzip
+        if: ${{ runner.os == 'Windows' }}
+        run: choco install unzip --version=6.0.0.20250209 --yes --no-progress
       - name: Compile, test, and lint
         uses: nicolasfara/build-check-deploy-sbt-action@1.0.39
         with:
